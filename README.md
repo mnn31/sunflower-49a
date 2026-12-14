@@ -2,7 +2,7 @@
 
 Author: Manan Gupta. Date of the result: 14 Dec 2026.
 
-Search and verification assisted with Claude (Anthropic).
+Proofs and Lean formalization assisted with Claude (Anthropic).
 
 ## Statement
 
@@ -14,6 +14,15 @@ Let f(n) be the largest size of a family of subsets of an n-point set with no
 
 Record on the page of the constant at the time of writing:
 `> 1.570435863839853` ([FultzC492026], 13 Dec 2026). Increase: 1.58e-4.
+
+
+## Lean proof
+
+`lean/` proves in Lean 4 with Mathlib (toolchain v4.36.0, module system) that
+`(26499 + sqrt(16046 * 36686))^(1/24) <= C_49`, `1.570593862443117 < C_49`, and
+`f(n) > 1.570593862443117^n` for all large `n` (theorem `C49aSunflower.c49a_sunflower_lower_bound`;
+statement in `lean/Challenge.lean`, proof in `lean/Solution.lean`). `lake build` succeeds and
+`#print axioms` reports only `propext`, `Classical.choice`, `Quot.sound` (no `native_decide`).
 
 ## What kind of improvement this is
 
