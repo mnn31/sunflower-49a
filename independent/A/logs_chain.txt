@@ -1,0 +1,36 @@
+tests/k5.txt p=0 1 k=2 | chain_points 18 chain_len 2728 pred_members 2728 pred_triples 2728 | lines 2728 distinct 2728 TS 2728 strongSF_ok True  
+tests/k5.txt p=0 1 k=3 | chain_points 26 chain_len 98920 pred_members 98920 pred_triples 98920 | lines 98920 distinct 98920 TS 98920 strongSF_ok True  
+tests/k5.txt p=9 2 k=2 | chain_points 18 chain_len 2728 pred_members 2728 pred_triples 2728 | lines 2728 distinct 2728 TS 2728 strongSF_ok True  
+tests/k5.txt p=9 2 k=3 | chain_points 26 chain_len 98920 pred_members 98920 pred_triples 98920 | lines 98920 distinct 98920 TS 98920 strongSF_ok True  
+tests/sf0_nb7.txt p=0 1 k=2 | chain_points 12 chain_len 98 pred_members 98 pred_triples 98 | lines 98 distinct 98 TS 98 strongSF_ok True  COMPARE IDENTICAL
+tests/sf0_nb7.txt p=0 1 k=3 | chain_points 17 chain_len 686 pred_members 686 pred_triples 686 | lines 686 distinct 686 TS 686 strongSF_ok True  
+tests/sf0_nb7.txt p=6 2 k=2 | chain_points 12 chain_len 98 pred_members 98 pred_triples 98 | lines 98 distinct 98 TS 98 strongSF_ok True  COMPARE IDENTICAL
+tests/sf0_nb7.txt p=6 2 k=3 | chain_points 17 chain_len 686 pred_members 686 pred_triples 686 | lines 686 distinct 686 TS 686 strongSF_ok True  
+tests/sf2_nb9.txt p=0 1 k=2 | chain_points 16 chain_len 223 pred_members 223 pred_triples 223 | lines 223 distinct 223 TS 223 strongSF_ok True  
+tests/sf2_nb9.txt p=0 1 k=3 | chain_points 23 chain_len 2374 pred_members 2374 pred_triples 2374 | lines 2374 distinct 2374 TS 2374 strongSF_ok True  
+tests/sf2_nb9.txt p=8 2 k=2 | chain_points 16 chain_len 220 pred_members 220 pred_triples 220 | lines 220 distinct 220 TS 220 strongSF_ok True  
+tests/sf2_nb9.txt p=8 2 k=3 | chain_points 23 chain_len 2304 pred_members 2304 pred_triples 2304 | lines 2304 distinct 2304 TS 2304 strongSF_ok True  
+tests/sf3_nb10.txt p=0 1 k=2 | chain_points 18 chain_len 654 pred_members 654 pred_triples 654 | lines 654 distinct 654 TS 654 strongSF_ok True  
+tests/sf3_nb10.txt p=0 1 k=3 | chain_points 26 chain_len 11892 pred_members 11892 pred_triples 11892 | lines 11892 distinct 11892 TS 11892 strongSF_ok True  
+tests/sf3_nb10.txt p=9 2 k=2 | chain_points 18 chain_len 630 pred_members 630 pred_triples 630 | lines 630 distinct 630 TS 630 strongSF_ok True  
+tests/sf3_nb10.txt p=9 2 k=3 | chain_points 26 chain_len 11016 pred_members 11016 pred_triples 11016 | lines 11016 distinct 11016 TS 11016 strongSF_ok True  
+tests/sf4_nb7.txt p=0 1 k=2 | chain_points 12 chain_len 64 pred_members 64 pred_triples 64 | lines 64 distinct 64 TS 64 strongSF_ok True  COMPARE IDENTICAL
+tests/sf4_nb7.txt p=0 1 k=3 | chain_points 17 chain_len 320 pred_members 320 pred_triples 320 | lines 320 distinct 320 TS 320 strongSF_ok True  
+tests/sf4_nb7.txt p=6 2 k=2 | chain_points 12 chain_len 72 pred_members 72 pred_triples 72 | lines 72 distinct 72 TS 72 strongSF_ok True  COMPARE IDENTICAL
+tests/sf4_nb7.txt p=6 2 k=3 | chain_points 17 chain_len 432 pred_members 432 pred_triples 432 | lines 432 distinct 432 TS 432 strongSF_ok True  
+tests/sf0_nb7_plant_sunflower.txt p=0 1 k=2 | chain_points 12 chain_len 113 pred_members 113 pred_triples 986 | lines 113 distinct 113 TS 986 strongSF_ok False  COMPARE IDENTICAL
+tests/sf0_nb7_plant_sunflower.txt p=0 1 k=3 | chain_points 17 chain_len 852 pred_members 852 pred_triples 25212 | lines 852 distinct 852 TS 25212 strongSF_ok False  
+tests/sf0_nb7_plant_sunflower.txt p=6 2 k=2 | chain_points 12 chain_len 113 pred_members 113 pred_triples 896 | lines 113 distinct 113 TS 896 strongSF_ok False  COMPARE IDENTICAL
+tests/sf0_nb7_plant_sunflower.txt p=6 2 k=3 | chain_points 17 chain_len 852 pred_members 852 pred_triples 23028 | lines 852 distinct 852 TS 23028 strongSF_ok False  
+tests/sf1_nb8_plant_superset.txt p=0 1 k=2 | chain_points 14 chain_len 128 pred_members 128 pred_triples 476 | lines 128 distinct 128 TS 476 strongSF_ok False  
+tests/sf1_nb8_plant_superset.txt p=0 1 k=3 | chain_points 20 chain_len 1024 pred_members 1024 pred_triples 7828 | lines 1024 distinct 1024 TS 7828 strongSF_ok False  
+tests/sf1_nb8_plant_superset.txt p=7 2 k=2 | chain_points 14 chain_len 128 pred_members 128 pred_triples 680 | lines 128 distinct 128 TS 680 strongSF_ok False  
+tests/sf1_nb8_plant_superset.txt p=7 2 k=3 | chain_points 20 chain_len 1024 pred_members 1024 pred_triples 17293 | lines 1024 distinct 1024 TS 17293 strongSF_ok False  
+tests/sf2_nb9_dup.txt p=0 1 k=2 | chain_points 16 chain_len 248 pred_members 248 pred_triples 440 | lines 248 distinct 223 TS 440 strongSF_ok False  
+tests/sf2_nb9_dup.txt p=0 1 k=3 | chain_points 23 chain_len 2812 pred_members 2812 pred_triples 7120 | lines 2812 distinct 2374 TS 7120 strongSF_ok False  
+tests/sf2_nb9_dup.txt p=8 2 k=2 | chain_points 16 chain_len 242 pred_members 242 pred_triples 416 | lines 242 distinct 220 TS 416 strongSF_ok False  
+tests/sf2_nb9_dup.txt p=8 2 k=3 | chain_points 23 chain_len 2662 pred_members 2662 pred_triples 6280 | lines 2662 distinct 2304 TS 6280 strongSF_ok False  
+tests/rand0.txt p=0 1 k=2 | chain_points 14 chain_len 720 pred_members 720 pred_triples 1101606 | lines 720 distinct 702 TS 1101606 strongSF_ok False  
+tests/rand0.txt p=0 1 k=3 | chain_points 20 chain_len 13648 pred_members 13648 pred_triples 651442078 | lines 13648 distinct 12928 TS 651442078 strongSF_ok False  
+tests/rand0.txt p=7 2 k=2 | chain_points 14 chain_len 726 pred_members 726 pred_triples 1227657 | lines 726 distinct 718 TS 1227657 strongSF_ok False  
+tests/rand0.txt p=7 2 k=3 | chain_points 20 chain_len 13878 pred_members 13878 pred_triples 797025588 | lines 13878 distinct 13526 TS 797025588 strongSF_ok False  

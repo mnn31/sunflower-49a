@@ -1,0 +1,10 @@
+random P-families: chains ok 180 bad 0
+K5 family size 75 P: True
+K5 port counts {(0, 0): 11, (0, 1): 20, (1, 0): 20, (1, 1): 24} M = [[20, 11], [24, 20]]
+K5 chain k=1: points=10 size=75 predicted=75 distinct=True P=True
+K5 chain k=2: points=18 size=2728 predicted=2728 distinct=True P=True
+K5 chain k=3: points=26 size=98920 predicted=98920 distinct=True P=True
+K5 matrices over all port pairs: {'[[20, 11], [24, 20]]'}
+Counterexample (sunflower-free, not antichain): [36, 26, 60, 23, 30, 42, 8, 55, 21, 56, 43, 47] n 6 ports 1 5 -> count overcounts (non-injective)
+Counterexample (sunflower-free, not antichain): [47, 7, 14, 55, 53, 16, 41, 12, 42, 31, 43, 51] n 6 ports 0 4 -> 3-sunflower in 2-chain
+non-antichain counterexamples found: 2

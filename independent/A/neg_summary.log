@@ -1,0 +1,38 @@
+== superset
+lines 105731
+distinct 105731
+range_ok 1
+P 105733
+TS 108209
+distinct_ok True
+antichain_ok False
+strongSF_ok False
+proper_containments 2
+sunflowers_unordered_x6 2472
+chain k=1 members=105731 ie_triples=108209 equal=False
+chain k=2 members=5376496740 ie_triples=101054664780 equal=False
+== sunflower
+lines 105731
+distinct 105731
+range_ok 1
+P 105731
+TS 119681
+distinct_ok True
+antichain_ok True
+strongSF_ok False
+proper_containments 0
+sunflowers_unordered_x6 13950
+chain k=1 members=105731 ie_triples=119681 equal=False
+chain k=2 members=5376517381 ie_triples=627407543341 equal=False
+== dup
+lines 105731
+distinct 105730
+range_ok 1
+P 105733
+TS 105737
+distinct_ok False
+antichain_ok False
+strongSF_ok False
+chain k=1 members=105731 ie_triples=105737 equal=False
+chain k=2 members=5376496740 ie_triples=5377007280 equal=False
+done

@@ -1,0 +1,5 @@
+sets=105731 nbits=26 duplicates=0 out_of_range=0
+trace_groups_with_2+_members=2523910809 pairwise_tests=31386092611 zeta_groups=1802696
+ports L=0 R=1: N00=16046 N01=26499 N10=26499 N11=36687
+violations_found=612 witness: 16447096 16427000 16426623
+RESULT: FAIL

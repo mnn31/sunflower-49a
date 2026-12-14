@@ -1,0 +1,5 @@
+sets=105731 nbits=26 duplicates=0 out_of_range=0
+ordered_equal_intersection_triples=138032 constant=105731 nonconstant=32301
+ports L=0 R=1: N00=16046 N01=26499 N10=26499 N11=36687
+witness: 16777231 4188430 5854
+RESULT: FAIL

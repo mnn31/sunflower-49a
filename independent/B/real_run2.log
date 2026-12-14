@@ -1,0 +1,5 @@
+OK n=105730 P holds; pair tests=45013362182
+exit=0
+ctl_superset: CONTAINMENT 63699610 30145178 exit=1
+ctl_sunflower: SUNFLOWER A=15307 trace=14923 exit=1
+ctl_dup: DUPLICATE exit=1

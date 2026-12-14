@@ -1,0 +1,37 @@
+{
+ "file": "block_masks.txt",
+ "sha256": "6768593ba964988b6c44ff87ea41191a12249ab9855b91332ba8c25a45cd8c64",
+ "sets": 105730,
+ "nbits": 26,
+ "port_L": 0,
+ "port_R": 1,
+ "period": 24,
+ "N00": 16046,
+ "N01": 26499,
+ "N10": 26499,
+ "N11": 36686,
+ "transfer_matrix": [
+  [
+   26499,
+   16046
+  ],
+  [
+   36686,
+   26499
+  ]
+ ],
+ "rho_exact": "((26499+26499) + sqrt((26499-26499)^2 + 4*16046*36686))/2",
+ "radicand": 2354654224,
+ "rho_irrational": true,
+ "rate_floor_15": "1.570593862443117",
+ "rate_floor_30": "1.570593862443117674478077484623",
+ "finite_certificate": {
+  "q": "1.570593862443117",
+  "scale": "10^80",
+  "squarings": 44,
+  "blocks": "2^44",
+  "points": 422212465065986,
+  "statement": "100*(sum of entries of A_R) > 101*S*q^2, so the chain has more than (101/100)*q^points sets"
+ },
+ "rho_exact_symmetric": "26499 + sqrt(588663556)"
+}
