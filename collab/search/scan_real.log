@@ -1,0 +1,16 @@
+label 0 (0->1): bad pairs 60, bad supersets 8, candidates 0, existing words with H==0: 0 of 16048
+label 1 (1->1): bad pairs 39, bad supersets 2, candidates 0, existing words with H==0: 0 of 26497
+label 2 (0->0): bad pairs 43, bad supersets 5, candidates 0, existing words with H==0: 0 of 26497
+label 3 (1->0): bad pairs 27, bad supersets 1, candidates 0, existing words with H==0: 0 of 36688
+label 4 (2->0): bad pairs 49, bad supersets 7, candidates 0, existing words with H==0: 0 of 2635
+label 5 (0->2): bad pairs 33, bad supersets 2, candidates 0, existing words with H==0: 0 of 18
+label 6 (2->2): bad pairs 38, bad supersets 3, candidates 0, existing words with H==0: 0 of 10457
+label 7 (2->3): bad pairs 64, bad supersets 9, candidates 0, existing words with H==0: 0 of 9088
+label 8 (3->0): bad pairs 31, bad supersets 3, candidates 0, existing words with H==0: 0 of 10
+label 9 (3->2): bad pairs 24, bad supersets 1, candidates 0, existing words with H==0: 0 of 29869
+label 10 (3->3): bad pairs 40, bad supersets 4, candidates 0, existing words with H==0: 0 of 26497
+label 11 (2->1): bad pairs 71, bad supersets 12, candidates 0, existing words with H==0: 0 of 20
+
+real	0m32.939s
+user	1m40.226s
+sys	0m8.822s

@@ -3,6 +3,8 @@ module
 public import C49a.Defs
 public import C49a.Gluing
 public import C49a.Asymptotics
+public import C49a.Walk
+public import C49a.FourState
 public import C49a.CoreMasks
 public import C49a.PairMatrix
 public import C49a.Extras

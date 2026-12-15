@@ -1,0 +1,4 @@
+trial 0: A==brute True  B==brute True  positive 1605/1728  positive off-diagonal label triples 1593  max 4684
+trial 1: A==brute True  B==brute True  positive 1245/1728  positive off-diagonal label triples 1233  max 3361
+trial 2: A==brute True  B==brute True  positive 1491/1728  positive off-diagonal label triples 1479  max 4213
+VALIDATION PASS

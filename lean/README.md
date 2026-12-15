@@ -43,6 +43,10 @@ Proved in Lean, in `C49a/Block26.lean`: `block26_strongSF`, `block26_sperner`,
   gluing, chains and the passage to the limit.
 - `C49a/CoreMasks.lean`: the lists `X` and `H` with the finite checks for the pure gluing part.
 - `C49a/PairMatrix.lean`: sets of ordered pairs of list positions stored as one natural number.
+- `C49a/Walk.lean`: edge-labelled walks on any finite state graph (generalises the two-port chain):
+  local invariant to strong sunflower-freeness, exact walk counts, Collatz-Wielandt growth.
+- `C49a/FourState.lean`: willk30's four-state construction, proved conditionally on its word
+  lists satisfying the local step condition (see `../collab/LEAN.md`).
 - `C49a/Extras.lean`: the extra sets and the counts (generated).
 - `C49a/Certificates.lean`: the finite checks for the extra sets.
 - `C49a/Block26.lean`: the block, strong sunflower-freeness and the port counts.

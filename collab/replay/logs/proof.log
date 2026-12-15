@@ -1,0 +1,23 @@
+ok   counter A (spectral, two primes) == counter B (trie), all 1728 ordered triples
+ok   our counts == willk30 counts.txt (0 differences)
+ok   counts are symmetric under permuting the three labels
+ok   count(l,l,l) >= |L_l| (diagonal present)
+     reachable sorted state triples: 000 001 003 012 022 023 111 122 133 222 223 333
+ok   no reachable non-constant ordered triple passes the end bit (0 found)
+ok   every positive step into a constant triple is diagonal-only (0 violations)
+ok   start triples: 000 001 010 100 111
+     k=2: walks = 5376459440
+     k=3: walks = 272941587149020
+ok   #compatible ordered walk triples == #walks for k = 0..140 (mismatch at [])
+     M = [[26497, 16048, 18, 0], [36688, 26497, 0, 0], [2635, 20, 10457, 9088], [10, 0, 29869, 26497]]
+     charpoly coefficients (x^4 .. x^0): [1, -89948, 2077244488, -4483540014848, 605057038301715]
+ok   no real root above 1e9
+ok   exactly one real root in (q^24, (q+1e-15)^24) and none above: so floor15(rho^(1/24)) = q [roots above q^24: 1, above (q+1e-15)^24: 0]
+     rho   ~ 50762.3880753876740823879987707157429039793929
+     rate  ~ 1.5705951494788015790675941940921892
+     2-state rate of our block (26499,16046,36686) = 1.5705938624431176744780774846239893
+     2-state rate of this base (26497,16048,36688) = 1.5705940859767063716476386984979350
+ok   M is irreducible (strongly connected), so the Perron root is the largest real root
+ok   finite certificate holds at R = 45 squarings (k = 2^45 blocks)
+ok   R <= 45, as claimed
+RESULT: PASS

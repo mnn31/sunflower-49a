@@ -1,0 +1,4 @@
+sets=105730 nbits=26 duplicates=0 out_of_range=0
+ordered_equal_intersection_triples=105730 constant=105730 nonconstant=0
+ports L=0 R=1: N00=16048 N01=26497 N10=26497 N11=36688
+RESULT: PASS (strongly 3-sunflower-free, hence Sperner)
