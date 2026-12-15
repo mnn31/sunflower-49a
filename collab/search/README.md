@@ -62,3 +62,18 @@ words is checked exactly against the current state; the output is re-verified fr
   such steps from `bound-r4` changed labels 0, 4, 6, 11 and, fully re-verified, give
   **C_49 > 1.570595213541090** (`../bound-p3/`). Later plateau steps only cycle the same neutral
   swaps and plain rounds find nothing: a local optimum for these move types.
+
+## After willk30's 26-state certificate (C_49 > 1.57059538467948451354)
+
+- Our p3 lists 0, 6, 11 combined with willk30's 3,005-word list on edge 2 -> 0: not admissible
+  (four-state `proof.py`: 30 non-diagonal steps into constant triples, end bits fail).
+- From willk30's four-state state (their list 5 with the other original lists; our `proof.py`
+  confirms their rate 1.5705952969061209575...): exchange rounds find nothing; plateau steps find
+  5 direct additions to the 2 -> 2 list (first order +1.8e-10), then only neutral cycling.
+- Those 5 words are NOT admissible in the 26-state graph: the 2 -> 2 list is reused on the loops
+  at states 4, 6, ..., 24, where far more state triples are reachable (`proof26.py`: 17,576
+  ordered triples reachable, end bits fail, 1,083 non-diagonal steps). So no joint gain.
+- First-order value of one word per 26-state list at willk30's optimum: base lists 0, 1, 3, 4:
+  4e-7 to 1e-6 (saturated); list 2 (0 -> 2): 7e-8; list 5: 4e-10 (proved maximal for that edge);
+  lists 11 to 27: 2e-11 down to 1e-17. A 26-state search (cand/conf/round rebuilt on the 26-state
+  invariant) could gain at most about 1e-9 from lists 11 to 27.
