@@ -9,7 +9,8 @@
 // p = 3 mod 4 and 5 a square mod p. True counts are < 36688^3 < 2^46 < p, so the residue is the count.
 // Run with two different primes; both must agree.
 //
-// Usage: spec PRIME list0 list1 ... list11     (prints "a b c count" for all 1728 ordered triples)
+// Usage: spec PRIME list0 list1 ... listN-1   (prints "a b c count" for all N^3 ordered triples)
+// Lists must have at most 2^20 words each, so that every count is < 2^60 < p.
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -33,7 +34,8 @@ static int isprime(u64 n){ // deterministic Miller-Rabin for 64-bit
   for(int i=0;i<12&&ok;i++){u64 x=powm(sm[i],d);if(x==1||x==n-1)continue;int c=0;for(int r=1;r<s;r++){x=mulm(x,x);if(x==n-1){c=1;break;}}if(!c)ok=0;}
   P=saveP;return ok;}
 int main(int argc,char**argv){
-  if(argc!=14){fprintf(stderr,"usage: spec PRIME l0..l11\n");return 2;}
+  if(argc<3){fprintf(stderr,"usage: spec PRIME l0 .. lN-1\n");return 2;}
+  int NL=argc-2;
   P=strtoull(argv[1],0,10);
   if(!isprime(P)||P%4!=3||!(P%5==1||P%5==4)||P<(1ULL<<60)){fprintf(stderr,"bad prime\n");return 2;}
   u64 s5=powm(5,(P+1)/4); if(mulm(s5,s5)!=5){fprintf(stderr,"no sqrt5\n");return 2;}
@@ -44,14 +46,14 @@ int main(int argc,char**argv){
   // self-test of the decomposition on all 8 patterns
   for(int w=0;w<=3;w++){u64 v=addm(mulm(l1,powm(r1,w)),mulm(l2,powm(r2,w))); u64 want=(w==2)?0:1;
     if(v!=want){fprintf(stderr,"decomposition test failed at weight %d\n",w);return 3;}}
-  u64 *F[12]; long len[12];
-  for(int t=0;t<12;t++){
+  u64 **F=malloc(NL*sizeof(u64*)); long *len=malloc(NL*sizeof(long));
+  for(int t=0;t<NL;t++){
     F[t]=calloc(SZ,sizeof(u64)); if(!F[t]){fprintf(stderr,"oom\n");return 2;}
     FILE*f=fopen(argv[2+t],"r"); if(!f){fprintf(stderr,"open %s\n",argv[2+t]);return 2;}
     unsigned long long x; long n=0;
     while(fscanf(f,"%llu",&x)==1){ if(x>=SZ){fprintf(stderr,"word out of range in %s\n",argv[2+t]);return 2;}
       if(F[t][x]){fprintf(stderr,"duplicate word %llu in %s\n",x,argv[2+t]);return 2;} F[t][x]=1; n++; }
-    fclose(f); len[t]=n;
+    fclose(f); len[t]=n; if(n>(1L<<20)){fprintf(stderr,"list too long\n");return 2;}
     // transform
     for(int b=0;b<NB;b++){ u64 h=1u<<b;
       #pragma omp parallel for schedule(static)
@@ -63,8 +65,11 @@ int main(int argc,char**argv){
   u64 *L=malloc(SZ*sizeof(u64)); L[0]=powm(l1,NB);
   u64 ratio=mulm(l2,invm(l1));
   for(long j=1;j<SZ;j++){ long lo=j&(-j); L[j]=mulm(L[j^lo],ratio); }
-  static u64 C[12][12][12];
-  for(int a=0;a<12;a++)for(int b=a;b<12;b++)for(int c=b;c<12;c++){
+  u64 *C=calloc((size_t)NL*NL*NL,sizeof(u64)); u64 *AB=malloc(SZ*sizeof(u64));
+  for(int a=0;a<NL;a++)for(int b=a;b<NL;b++){
+    #pragma omp parallel for schedule(static)
+    for(long j=0;j<SZ;j++) AB[j]=mulm(mulm(L[j],F[a][j]),F[b][j]);
+    for(int c=b;c<NL;c++){
     u64 part[256]={0}; int nth=1;
     #pragma omp parallel
     { int id=0;
@@ -75,15 +80,15 @@ int main(int argc,char**argv){
       #endif
       u64 loc=0;
       #pragma omp for schedule(static)
-      for(long j=0;j<SZ;j++){ u64 v=mulm(mulm(L[j],F[a][j]),mulm(F[b][j],F[c][j])); loc=addm(loc,v); }
+      for(long j=0;j<SZ;j++){ loc=addm(loc,mulm(AB[j],F[c][j])); }
       part[id]=loc; }
     if(nth>256){fprintf(stderr,"too many threads\n");exit(2);}
     u64 s=0; for(int i=0;i<nth;i++) s=addm(s,part[i]);
     int ix[3]={a,b,c};
     for(int p0=0;p0<3;p0++)for(int p1=0;p1<3;p1++)for(int p2=0;p2<3;p2++)
-      if(p0!=p1&&p1!=p2&&p0!=p2) C[ix[p0]][ix[p1]][ix[p2]]=s;
-  }
-  for(int a=0;a<12;a++)for(int b=0;b<12;b++)for(int c=0;c<12;c++) printf("%d %d %d %llu\n",a,b,c,(unsigned long long)C[a][b][c]);
-  for(int t=0;t<12;t++) fprintf(stderr,"len %d %ld\n",t,len[t]);
+      if(p0!=p1&&p1!=p2&&p0!=p2) C[((size_t)ix[p0]*NL+ix[p1])*NL+ix[p2]]=s;
+  }}
+  for(int a=0;a<NL;a++)for(int b=0;b<NL;b++)for(int c=0;c<NL;c++) printf("%d %d %d %llu\n",a,b,c,(unsigned long long)C[((size_t)a*NL+b)*NL+c]);
+  for(int t=0;t<NL;t++) fprintf(stderr,"len %d %ld\n",t,len[t]);
   return 0;
 }

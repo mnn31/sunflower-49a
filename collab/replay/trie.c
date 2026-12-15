@@ -4,6 +4,7 @@
 // Counts are exact 64-bit integers (no caching, no modular arithmetic).
 // Usage: trie NB list0 ... listK-1   -> "a b c count" for all K^3 ordered triples.
 // With NB and exactly three lists and the flag -brute as first arg, does an O(|A||B||C|) brute force.
+// Env TRIE_SLICE=i/m: only the triples with a % m == i (to run m processes in parallel).
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -34,7 +35,8 @@ int main(int argc,char**argv){
     printf("%llu\n",(unsigned long long)cnt);return 0;}
   int nb=atoi(argv[1]);int K=argc-2;List*L=malloc(K*sizeof(List));
   for(int t=0;t<K;t++)L[t]=rd(argv[2+t],nb);
-  for(int a=0;a<K;a++)for(int b=0;b<K;b++)for(int c=0;c<K;c++){
+  int si=0,sm=1; if(getenv("TRIE_SLICE")){ if(sscanf(getenv("TRIE_SLICE"),"%d/%d",&si,&sm)!=2||sm<1||si<0||si>=sm){fprintf(stderr,"bad TRIE_SLICE\n");return 2;} }
+  for(int a=0;a<K;a++)if(a%sm==si)for(int b=0;b<K;b++)for(int c=0;c<K;c++){
     A=L[a].v;B=L[b].v;C=L[c].v;
     u64 r=walk(0,L[a].n,0,L[b].n,0,L[c].n,nb-1);
     printf("%d %d %d %llu\n",a,b,c,(unsigned long long)r);fflush(stdout);}
