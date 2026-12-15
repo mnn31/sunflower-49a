@@ -59,6 +59,19 @@ end bit, the 34-triple invariant):
    `CoreMasks.lean` and `PairMatrix.lean` already exploit, and certify the cross-label triples
    with generated `decide` lemmas (no `native_decide`). The new edge lists (labels 4 to 11,
    78,594 words) are the bulk.
+   Findings that shape this (computed, `collab/search/` session of 15 Dec):
+   - every list is mostly "pure" pieces core x F x G with F, G the link (75) or deletion (46)
+     traces of H, i.e. a host mask on 6 points glued with H at two points, exactly as in the
+     base block. Hosts per label: 5, 7, 7, 8, 0, 0, 3, 3, 0, 5, 7, 0. Loose words: 132, 172,
+     172, 388, 2635, 18, 107, 72, 10, 3919, 172, 20 (7,817 in all);
+   - host-level check: among all ordered label triples that must have no compatible triple
+     (destination outside R, or constant destination with different labels), the host
+     families have none, and each host family is strongly sunflower-free. By the gluing-lemma
+     argument (a compatible glued triple forces a compatible host triple), triples of three
+     pure words are settled by these tiny host checks;
+   - the remaining cases (at least one loose word) need the pair-matrix certificates of
+     `Certificates.lean`, generalised to three lists; split per label pair, the largest pair
+     matrix is labels 9 x 9 (3919^2 bits).
 2. Optionally restate `Challenge.lean` with the four-state constant, so that `Solution.lean`
    proves `1.570595149478801 < C_49` with `four_state_lower_bound` applied to that `Data`.
 3. Compare with willk30's local Lean draft of the gluing and transfer argument and merge the

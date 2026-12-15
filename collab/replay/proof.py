@@ -54,6 +54,9 @@ def compat_bits(bits):
 def main():
     args = sys.argv[1:]
     perturb = None
+    qstr = "1.570595149478801"
+    if "--q" in args:
+        i = args.index("--q"); qstr = args[i + 1]; del args[i:i + 2]
     if "--perturb" in args:
         i = args.index("--perturb"); perturb = args[i + 1]; del args[i:i + 2]
     listdir, fa, fb = args[:3]
@@ -147,8 +150,9 @@ def main():
     print("     M =", M)
     cp = charpoly(M)
     print("     charpoly coefficients (x^4 .. x^0):", cp)
-    q = Fraction(1570595149478801, 10 ** 15)
-    q2 = q + Fraction(1, 10 ** 15)
+    ip, fp = qstr.split(".")
+    q = Fraction(int(ip + fp), 10 ** len(fp))
+    q2 = q + Fraction(1, 10 ** len(fp))
     lo, hi = q ** 24, q2 ** 24
     st = sturm(cp)
     big = 10 ** 9
@@ -157,13 +161,13 @@ def main():
     n_above_big = sign_changes(st, Fraction(big)) - sign_changes_inf(st)
     check(n_above_big == 0, "no real root above 1e9")
     check(n_above_lo == 1 and n_above_hi == 0,
-          f"exactly one real root in (q^24, (q+1e-15)^24) and none above: so floor15(rho^(1/24)) = q "
-          f"[roots above q^24: {n_above_lo}, above (q+1e-15)^24: {n_above_hi}]")
+          f"exactly one real root in (q^24, (q+ulp)^24) and none above: so the {len(fp)}-digit floor of "
+          f"rho^(1/24) is q = {qstr} [roots above q^24: {n_above_lo}, above (q+ulp)^24: {n_above_hi}]")
     # perron root is the largest real root (M nonnegative irreducible): refine it
-    a_, b_ = lo, hi
-    for _ in range(200):
+    a_, b_ = Fraction(1), Fraction(big)   # bracket the largest real root independently of q
+    for _ in range(260):
         m = (a_ + b_) / 2
-        if sign_changes(st, m) - sign_changes(st, Fraction(big)) == 1: a_ = m
+        if sign_changes(st, m) - sign_changes(st, Fraction(big)) >= 1: a_ = m
         else: b_ = m
     rho_lo = a_
     print("     rho   ~", dec(rho_lo, 40))
@@ -176,7 +180,7 @@ def main():
 
     # ---- 5. finite certificate ----
     S = 10 ** 80
-    Q, D = 1570595149478801, 10 ** 15
+    Q, D = q.numerator * (10 ** len(fp) // q.denominator), 10 ** len(fp)
     den = Q ** 24
     A = [[S * M[i][j] * D ** 24 // den for j in range(4)] for i in range(4)]
     found = None
