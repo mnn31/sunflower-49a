@@ -58,5 +58,7 @@ words is checked exactly against the current state; the output is re-verified fr
   **C_49 > 1.570595192910229**, see `../bound-r4/`.
 - `--multi` (one candidate may remove several words) finds nothing more from there.
 - `--plateau SEED` also accepts value-neutral swaps (for example a label 0 word for another) in
-  random order, to leave the local optimum; the next scan then finds new improving moves. This
-  is still running; its first-order gains are not results until re-verified.
+  random order, to leave the local optimum; the next scan then finds new improving moves. Three
+  such steps from `bound-r4` changed labels 0, 4, 6, 11 and, fully re-verified, give
+  **C_49 > 1.570595213541090** (`../bound-p3/`). Later plateau steps only cycle the same neutral
+  swaps and plain rounds find nothing: a local optimum for these move types.

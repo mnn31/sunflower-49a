@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact proof check for the four-state edge-label construction (willk30), written independently.
 
-Usage: python3 -I proof.py LISTDIR COUNTS_A COUNTS_B [THEIR_COUNTS] [--q Q] [--perturb KIND]
+Usage: python3 -I proof.py LISTDIR COUNTS_A COUNTS_B [THEIR_COUNTS] [--q Q] [--R R] [--perturb KIND]
 
 Model. A walk s_0 -> s_1 -> ... -> s_k on states {0,1,2,3} with s_0, s_k in {0,1}; step t uses an edge
 label l_t with from(l_t) = s_{t-1}, to(l_t) = s_t, and a word w_t from list L_{l_t} (24-bit masks).
@@ -57,6 +57,9 @@ def main():
     qstr = "1.570595149478801"
     if "--q" in args:
         i = args.index("--q"); qstr = args[i + 1]; del args[i:i + 2]
+    rclaim = 45   # willk30's claimed number of squarings
+    if "--R" in args:
+        i = args.index("--R"); rclaim = int(args[i + 1]); del args[i:i + 2]
     if "--perturb" in args:
         i = args.index("--perturb"); perturb = args[i + 1]; del args[i:i + 2]
     listdir, fa, fb = args[:3]
@@ -191,7 +194,7 @@ def main():
             found = r; break
         A = [[sum(A[i][t] * A[t][j] for t in range(4)) // S for j in range(4)] for i in range(4)]
     check(found is not None, f"finite certificate holds at R = {found} squarings (k = 2^{found} blocks)")
-    check(found is not None and found <= 45, "R <= 45, as claimed")
+    check(found is not None and found <= rclaim, f"R <= {rclaim}, as claimed")
     print("RESULT:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
