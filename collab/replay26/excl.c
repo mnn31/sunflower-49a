@@ -4,6 +4,8 @@
 // G uses the transpose of the rank-2 transform of ../replay/spec.c, modulo a 61-bit prime; true
 // values are < 2^60 < p, so G(x) == 0 mod p iff G(x) == 0. S uses a superset-sum (zeta) transform.
 // Usage: excl PRIME "b,c b,c ..." "d d ..." list0 ... listN-1
+// Env EXCL_T=T (T > 0): print instead "x G S" for the words with 0 < G(x) + S(x) <= T
+// (words that a few conflicts block; for exchange search).
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -49,7 +51,10 @@ int main(int argc,char**argv){
   uint32_t *Sx=calloc(SZ,4);
   for(int i=0;i<ns;i++) for(long j=0;j<SZ;j++) Sx[j]+=mem[sd[i]][j];
   for(int b=0;b<NB;b++){ u64 h=1u<<b; for(long j=0;j<SZ;j++) if(!(j&h)) Sx[j]+=Sx[j|h]; }
-  long nr=0; for(long x=0;x<SZ;x++) if(H[x]==0&&Sx[x]==0){ printf("%ld\n",x); nr++; }
+  long T=getenv("EXCL_T")?atol(getenv("EXCL_T")):0;
+  long nr=0;
+  if(T>0){ for(long x=0;x<SZ;x++){ u64 tot=H[x]+Sx[x]; if(tot>0&&tot<=(u64)T&&H[x]<=(u64)T){ printf("%ld %llu %u\n",x,(unsigned long long)H[x],Sx[x]); nr++; } } }
+  else for(long x=0;x<SZ;x++) if(H[x]==0&&Sx[x]==0){ printf("%ld\n",x); nr++; }
   fprintf(stderr,"remaining %ld\n",nr);
   return 0;
 }
