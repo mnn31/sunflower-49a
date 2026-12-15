@@ -41,3 +41,22 @@ So any further gain needs one of:
 2. a larger invariant: allow new reachable state triples (each new triple adds conditions, but
    may unlock words that are now blocked only by a currently unreachable destination);
 3. more states, or a different base block.
+
+## Exchanges (`conf.c`, `round.py`, `rounds.sh`, `ploop.sh`)
+
+`cand.c` with `CAND_T=T` lists every word whose addition breaks at most T triples, and `conf.c`
+names the existing words in each broken triple (its counts match the transform on all 83,655
+candidates). `round.py` then merges exchanges: remove one existing word, add the compatible
+candidates it frees, keep it if the first-order value goes up. Every triple with two or three new
+words is checked exactly against the current state; the output is re-verified from scratch.
+
+- Other routes tried first, none profitable: entry and new edges (0 -> 3, 1 -> 3, 1 -> 2,
+  3 -> 1) have no direct candidates; base-for-entry swaps reach at best 0.67 of break-even; the
+  greatest invariant for the current lists is the 34-triple R itself (`maxinv.py`).
+- Four exchange rounds from willk30's lists (then none): label 4 grows 2635 -> 2744. Verified
+  by counters A (two primes) and B, willk30's own counter, `proof.py` and the negative controls:
+  **C_49 > 1.570595192910229**, see `../bound-r4/`.
+- `--multi` (one candidate may remove several words) finds nothing more from there.
+- `--plateau SEED` also accepts value-neutral swaps (for example a label 0 word for another) in
+  random order, to leave the local optimum; the next scan then finds new improving moves. This
+  is still running; its first-order gains are not results until re-verified.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact proof check for the four-state edge-label construction (willk30), written independently.
 
-Usage: python3 -I proof.py LISTDIR COUNTS_A COUNTS_B [THEIR_COUNTS] [--perturb KIND]
+Usage: python3 -I proof.py LISTDIR COUNTS_A COUNTS_B [THEIR_COUNTS] [--q Q] [--perturb KIND]
 
 Model. A walk s_0 -> s_1 -> ... -> s_k on states {0,1,2,3} with s_0, s_k in {0,1}; step t uses an edge
 label l_t with from(l_t) = s_{t-1}, to(l_t) = s_t, and a word w_t from list L_{l_t} (24-bit masks).

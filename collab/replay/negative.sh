@@ -1,13 +1,14 @@
 #!/bin/sh
 # Negative controls: each must make proof.py print RESULT: FAIL.
-# Usage: sh negative.sh SPEC LISTDIR WORKDIR PROOF_PY
+# Usage: sh negative.sh SPEC LISTDIR WORKDIR PROOF_PY [Q]
+# Q: the claimed 15-digit floor of the rate (default: willk30's value, as in proof.py).
 set -u
-SPEC=$1; LD=$2; WD=$3; PROOF=$4
+SPEC=$1; LD=$2; WD=$3; PROOF=$4; Q=${5:-1.570595149478801}
 mkdir -p "$WD"
 run() { # $1 name, list dir
   L=""; for i in 00 01 02 03 04 05 06 07 08 09 10 11; do L="$L $2/L$i.txt"; done
   "$SPEC" 2305843009213692799 $L > "$WD/$1.cnt" 2>/dev/null
-  r=$(python3 -I "$PROOF" "$2" "$WD/$1.cnt" "$WD/$1.cnt" | tail -1)
+  r=$(python3 -I "$PROOF" "$2" "$WD/$1.cnt" "$WD/$1.cnt" --q "$Q" | tail -1)
   echo "$1: $r"
 }
 mk() { rm -rf "$WD/$1"; cp -r "$LD" "$WD/$1"; }
@@ -25,6 +26,6 @@ cp "$WD/sup6.cnt" /dev/null
 L=""; for i in 00 01 02 03 04 05 06 07 08 09 10 11; do L="$L $LD/L$i.txt"; done
 "$SPEC" 2305843009213692799 $L > "$WD/true.cnt" 2>/dev/null
 for k in redirect11 redirect8; do
-  echo "$k: $(python3 -I "$PROOF" "$LD" "$WD/true.cnt" "$WD/true.cnt" --perturb $k | tail -1)"
+  echo "$k: $(python3 -I "$PROOF" "$LD" "$WD/true.cnt" "$WD/true.cnt" --q "$Q" --perturb $k | tail -1)"
 done
-echo "true: $(python3 -I "$PROOF" "$LD" "$WD/true.cnt" "$WD/true.cnt" | tail -1)"
+echo "true: $(python3 -I "$PROOF" "$LD" "$WD/true.cnt" "$WD/true.cnt" --q "$Q" | tail -1)"
