@@ -1,0 +1,4 @@
+parsed 120 word lists, 100 edge entries, 1550 rows
+layout core|A<<4|B<<14: 100/100 edges equal their raw list, 0 duplicates, 1347397 edge-word pairs
+extra edge entries in Data.lean: none
+RESULT: PASS

@@ -1,6 +1,8 @@
 # Independent replay of willk30's 26-state certificate for C_49
 
-**Verdict: PASS (pending: counter B).** C_49 > 1.57059538467948451354 is confirmed by our own code.
+**Verdict: PASS.** C_49 > 1.57059538467948451354 is confirmed by our own code: two counters
+(three runs) and willk30's counter agree on all 21,952 counts, and every exact check passes.
+The Lean proof was not built here (section 6).
 
 Certificate: github.com/willk30/optimization-certificates at commit
 fd69526a46df8397ea8bf793ec46d7e681502b6f, folder `c49a-sunflower-26` (construction by willk30
@@ -19,7 +21,8 @@ state, which must be 0 or 1.
   61-bit prime. Two primes (2305843009213692799, 2305843009213692671) give identical files.
   The generalised program reproduces our earlier 1,728 four-state counts byte for byte.
 - Counter B (`replay/trie.c`, now with slicing for parallel runs): exact simultaneous descent of
-  three sorted lists, every ordered triple computed separately, no caching. RESULT PENDING.
+  three sorted lists, every ordered triple computed separately, no caching. Identical to counter A
+  on all 21,952 triples (4 parallel slices, 40 minutes).
 - willk30's `direct.cpp` (compiled and run here): identical to counter A on all 21,952 triples.
 
 ## 2. Property P for every length (`replay/proof26.py`)
@@ -73,6 +76,9 @@ pairs are read as data. The eleven fixed four-state lists are exactly willk30's 
   using both words (checked directly against the fixed lists). So any admissible list has at most
   4,148 - 1,143 = **3,005** words, and their list attains it. As their README says, this is the
   maximum for that edge with the other eleven four-state edges fixed, nothing more.
+
+Logs: `replay26/logs/` (counts of counter A; notes that the other three count files are
+identical; `proof26.log`, `negative.log`, `edge_check.log`, `lean_data_check.log`).
 
 ## 6. Lean (`Walk49`)
 

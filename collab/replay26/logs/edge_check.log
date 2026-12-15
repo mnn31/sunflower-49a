@@ -1,0 +1,15 @@
+ok   excl.c agrees with brute force on 6142 test words (4390 excluded) for random small lists
+     F: 34 ordered (12 sorted: 000 001 003 012 022 023 111 122 133 222 223 333)
+     B: 34 ordered (12 sorted: 000 002 011 013 033 111 112 113 123 222 233 333)
+     list pairs for (x,y,z): [(0, 1), (0, 7), (0, 10), (0, 11), (1, 7), (1, 11), (2, 3), (2, 6), (2, 8), (2, 9), (3, 5), (3, 6), (5, 8), (6, 8), (7, 7), (7, 10), (7, 11), (10, 11), (11, 11)]
+     lists for (x,x,f): [2, 3, 5, 6, 8, 9]
+ok   the two primes give the same remaining set
+     remaining words |R| = 4148
+ok   the list on edge 2 -> 0 (3005 words) lies inside R
+ok   1143 pairs, pairwise disjoint (2286 distinct words)
+ok   every paired word lies in R
+ok   every pair has a violation using both words (0 without)
+     bound: |W| <= |R| - #pairs = 4148 - 1143 = 3005
+ok   the bound equals the size of the list (3005), so the list is maximum for this restriction
+ok   the list holds at most one word of each pair
+RESULT: PASS
