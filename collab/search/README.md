@@ -89,4 +89,8 @@ exchange step uses the 26-state Perron sensitivities.
   list (every list is saturated).
 - Exchanges (remove up to 6 conflicting words, add the new one): 321,262 words outside their list
   have 1 to 6 conflicts; no exchange has positive first-order gain (round 1: removed 0, added 0).
-- So willk30's 26-state lists are a local optimum for single word additions and small exchanges.
+- Plateau (neutral swaps allowed, 3 seeds): the only move is a zero-gain swap inside list 9
+  (9060367 out, 1359887 in). A full rescan from the swapped lists again finds 0 admissible words in
+  every list and only another neutral swap in list 9.
+- So willk30's 26-state lists are a local optimum for single word additions, small exchanges and
+  neutral plateau moves.
