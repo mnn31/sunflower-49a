@@ -75,5 +75,18 @@ words is checked exactly against the current state; the output is re-verified fr
   ordered triples reachable, end bits fail, 1,083 non-diagonal steps). So no joint gain.
 - First-order value of one word per 26-state list at willk30's optimum: base lists 0, 1, 3, 4:
   4e-7 to 1e-6 (saturated); list 2 (0 -> 2): 7e-8; list 5: 4e-10 (proved maximal for that edge);
-  lists 11 to 27: 2e-11 down to 1e-17. A 26-state search (cand/conf/round rebuilt on the 26-state
-  invariant) could gain at most about 1e-9 from lists 11 to 27.
+  lists 11 to 27: 2e-11 down to 1e-17.
+
+## 26-state search (`scan26.py`, `conf26.c`, `round26.py`, `rounds26.sh`)
+
+The four-state tools rebuilt on the 26-state invariant: bad list patterns come from the reachable
+ordered state triples (same closure as `proof26.py`), candidates from `excl` (both primes), and the
+exchange step uses the 26-state Perron sensitivities.
+
+- Positive control: removing 10 words from each of lists 11 and 13 of willk30's data, the scan finds
+  exactly those 20 words and one round puts both lists back exactly.
+- Single words: the full scan of all 28 lists of willk30's data finds 0 admissible words for every
+  list (every list is saturated).
+- Exchanges (remove up to 6 conflicting words, add the new one): 321,262 words outside their list
+  have 1 to 6 conflicts; no exchange has positive first-order gain (round 1: removed 0, added 0).
+- So willk30's 26-state lists are a local optimum for single word additions and small exchanges.
