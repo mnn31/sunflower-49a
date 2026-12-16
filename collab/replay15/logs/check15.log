@@ -1,0 +1,17 @@
+PASS words in [0, 2^15), no repeats inside a list: sizes [562, 324, 12, 10, 507, 361, 0, 0, 82, 35, 0, 0, 140, 64, 41, 2], total 2140
+PASS M rebuilt from file sizes equals the claimed M: [[562, 324, 12, 10], [507, 361, 0, 0], [82, 35, 0, 0], [140, 64, 41, 2]]
+PASS 3 count files agree on all 4096 ordered triples
+PASS counts symmetric under permuting the three lists
+PASS diagonal counts at least the list sizes
+PASS pure Python recount of 3 random list triples
+PASS state rule: allowed sources reach allowed destinations; constant destinations force equal sources and equal words: 387 positive steps checked
+PASS start: compatible start bits give allowed state triples
+PASS end: allowed final triples with compatible complemented bits are constant
+PASS one-step family: 17 points, members = sum of upper-left 2x2 block: 1754 members, 1754 distinct
+PASS characteristic polynomial (Faddeev-LeVerrier) matches Bareiss determinants: x^4 -925 +38076 +214324 +4576802
+PASS Sturm: rho^(1/15) in (1.57162506806634606505, q + 1e-20): roots above q^15: 1, above (q+ulp)^15: 0
+     rho = 881.5241417711492903966306921410939564822403
+     rho^(1/15) = 1.57162506806634606505334406459271778
+PASS README certificate: Mv - 881v = (6,26,6,861) > 0, 3143^15 < 881*2000^15, finish column (886,868,117,204) >= v: Mv-881v=[6, 26, 6, 861], finish=[886, 868, 117, 204]
+PASS Lean Vector.lean: M vec >= (numer/10^30) vec, numer/10^30 > q^15: numer/10^30 - q^15 = 2.814e-17
+VERDICT PASS

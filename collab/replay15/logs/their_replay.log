@@ -1,0 +1,8 @@
+PASS 16 lists, 2140 edge choices, Lean data and parameters
+PASS 4096 ordered counts, 1436311 compatible triples
+PASS short vector witness above 1.5715
+PASS exact open rate interval 157162506806634606505 157162506806634606506 over 100000000000000000000
+squarings 63 scaled accepted sum 266890448546727467835123386763365674579968729131700340136668731712132877116155171
+length 9223372036854775808 points 138350580552821637122
+PASS all eight negative controls
+PASS all 4096 counts agree in Python and both C++ programs

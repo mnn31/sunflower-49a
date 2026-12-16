@@ -1,0 +1,20 @@
+edge 0->0: n135, depth 15, 562 words, raw 562: equal
+edge 0->1: n208, depth 15, 324 words, raw 324: equal
+edge 0->2: n246, depth 15, 12 words, raw 12: equal
+edge 0->3: n249, depth 15, 10 words, raw 10: equal
+edge 1->0: n293, depth 15, 507 words, raw 507: equal
+edge 1->1: n337, depth 15, 361 words, raw 361: equal
+edge 1->2: n0, depth None, 0 words, raw 0: equal
+edge 1->3: n0, depth None, 0 words, raw 0: equal
+edge 2->0: n379, depth 15, 82 words, raw 82: equal
+edge 2->1: n409, depth 15, 35 words, raw 35: equal
+edge 2->2: n0, depth None, 0 words, raw 0: equal
+edge 2->3: n0, depth None, 0 words, raw 0: equal
+edge 3->0: n496, depth 15, 140 words, raw 140: equal
+edge 3->1: n562, depth 15, 64 words, raw 64: equal
+edge 3->2: n642, depth 15, 41 words, raw 41: equal
+edge 3->3: n652, depth 15, 2 words, raw 2: equal
+653 trie nodes parsed
+allowed mask in States.lean matches the six excluded sorted triples: True
+States.lean M: ![562, 324, 12, 10], ![507, 361, 0, 0], ![82, 35, 0, 0], ![140, 64, 41, 2]
+RESULT PASS
