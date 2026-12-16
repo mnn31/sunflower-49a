@@ -1,8 +1,8 @@
 # Independent replay of willk30's 15-bit four-state certificate for C_49
 
 **Verdict: PASS.** C_49 > 1.57162506806634606505 is confirmed by our own code. Two counters
-written here agree with `counts.txt` on all 4,096 counts, and every exact check passes. The Lean
-proof was not built here (item 5). The new bound beats Kawane's 1.570659483828804 by 9.656e-4
+written here agree with `counts.txt` on all 4,096 counts, and every exact check passes. Their Lean
+proof builds here with only the standard axioms (item 5). The new bound beats Kawane's 1.570659483828804 by 9.656e-4
 and willk30's 26-state bound 1.57059538467948451354 by 1.030e-3.
 
 Certificate: github.com/willk30/optimization-certificates at commit
@@ -21,7 +21,7 @@ in state 0 or 1 and writes the complement of its final state. Code written here 
 | 3. state rule, endpoints, injectivity | PASS |
 | 4. rate and short certificates | PASS |
 | 5. their verify.py and replay.sh | PASS |
-| 5. their Lean build and #print axioms | NOT RUN (blocked here); statements and data reviewed |
+| 5. their Lean build and #print axioms | PASS (standard axioms only); statements and data also reviewed |
 | 6. negative controls | PASS (all 6 controls fail, true data passes) |
 
 ## 1. SHA256SUMS
@@ -91,8 +91,17 @@ Excluded sorted state triples: 002 003 011 013 112 113.
 - `sh Replay/replay.sh` (their `verify.py`, then `direct.cpp` and `pairs.cpp`), run here on a
   copy: all PASS, all three counters reproduce `counts.txt`, all eight of their negative
   controls pass. Log: `replay15/logs/their_replay.log`.
-- Lean build: NOT RUN. Running their Lean build script was not permitted in this environment.
-  `#print axioms` was not run by us.
+- Lean build: PASS. Their `Lean/replay.sh` was run on a copy, with Lean 4.36.0 and the Mathlib
+  build of our own `lean/` project (same pin, fc4f59e577feb1a4956671bc04ac18aaaf8cd842), in
+  3 min 47 s. Every module compiles from source, and the script's own axiom check passes.
+  `#print axioms` output:
+  - `Walk49.capacity`: [propext, Classical.choice, Quot.sound]
+  - `Walk49.Data.labels`: [propext, Classical.choice, Quot.sound]
+  - `Walk49.Data.sizes`: [propext, Classical.choice, Quot.sound]
+  - `Walk49.stack_bound`: [propext, Classical.choice, Quot.sound]
+  - `Audit49.restated`: [propext, Classical.choice, Quot.sound]
+
+  Log: `replay15/logs/their_lean.log`.
 - Statement review:
   - `Walk49.stack_bound` states q < `sunflowerCapacity` and, for all large n,
     q^n < `maxSunflowerFree n`, with q = 157162506806634606505 / 10^20.
@@ -124,6 +133,6 @@ Each control fails and the true data passes.
 | claimed q raised to 1.57162506806634606506 | Sturm FAIL (no root above q^15) |
 
 Logs: `replay15/logs/` (`check15.log`, `negative.log`, `fam1.log`, `lean_data15.log`,
-`their_replay.log`, `sha256.log`, counter 1 output, and a note that counter 2 is identical).
+`their_replay.log`, `their_lean.log`, `sha256.log`, counter 1 output, and a note that counter 2 is identical).
 
 Proofs and Lean formalization assisted with Claude (Anthropic).

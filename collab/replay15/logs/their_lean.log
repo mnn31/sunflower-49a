@@ -1,0 +1,21 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking C49a/Defs
+Checking C49a/Gluing
+Checking C49a/Asymptotics
+Checking C49a/Trie
+Checking C49a/Sound
+Checking Walk
+Checking States
+Checking Parameters
+Checking Vector
+Checking Growth
+'Walk49.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Data
+Checking Check
+'Walk49.Data.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Walk49.Data.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Result
+'Walk49.stack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Audit
+'Audit49.restated' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS four-state theorem, fresh definitions and kernel axiom checks
