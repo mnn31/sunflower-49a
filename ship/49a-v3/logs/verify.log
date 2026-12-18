@@ -1,0 +1,13 @@
+counts: three counters agree on 132651 ordered edge triples (sha256 38d46bbdc1307045...)
+states 10, edges 51, words 3536, |R| 709, symmetric True, all diagonals True
+layer violations of R: 0 []
+forward closure: 709 triples, subset of R True, equal to R True
+largest valid relation: 763 triples, contains starts True, contains R True
+rho 881.672406117031 rate 1.571642688886500
+sub-eigenvector, cover, rate inequality: (True, True, True, True); Sturm roots above q^15: 1, above (q+1/den)^15: 0
+CERT OK
+VERIFY OK
+
+real	0m17.194s
+user	0m17.394s
+sys	0m0.132s

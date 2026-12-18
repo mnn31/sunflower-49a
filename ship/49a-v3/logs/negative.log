@@ -1,0 +1,8 @@
+rejected: T1_copied_word (layer violations of R: 7 [((2, 0, 2), (0, 0, 0), 1), ((2, 2, 0), (0, 0, 0), 1), ((0, 0, 0), (0, 0, 0), 668), ()
+rejected: T2_flipped_bit (layer violations of R: 34 [((8, 0, 2), (1, 0, 1), 1), ((2, 0, 8), (1, 0, 1), 1), ((0, 2, 6), (0, 1, 7), 1), (()
+rejected: T3_dropped_triple (layer violations of R: 528 [((5, 1, 6), (0, 1, 2), 243), ((4, 8, 5), (1, 2, 0), 20), ((8, 0, 2), (2, 0, 1), 37)
+rejected: T4_end_triple (layer violations of R: 57 [((1, 0, 1), (0, 0, 0), 29346), ((1, 0, 1), (0, 2, 0), 3484), ((1, 0, 1), (0, 3, 0),)
+rejected: T5_repeated_word (repeated word in a list)
+rejected: bound_plus1 (sub-eigenvector, cover, rate inequality: (True, True, True, False); Sturm roots above q^15: 0, above (q+1/den))
+rejected: subeig_bumped (sub-eigenvector, cover, rate inequality: (True, False, True, True); Sturm roots above q^15: 1, above (q+1/den))
+true data: VERIFY OK
