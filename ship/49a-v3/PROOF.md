@@ -1,6 +1,6 @@
 # 49a: C_49 > 1.571642688886
 
-**Claim.** For the Erdős–Szemerédi 3-sunflower-free capacity
+**Claim.** For the Erdős-Szemerédi 3-sunflower-free capacity
 C_49 = limsup f(n)^(1/n) (f(n) = largest family of subsets of an n-point set with no three
 distinct members whose pairwise intersections are all equal):
 

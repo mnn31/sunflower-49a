@@ -1,4 +1,4 @@
-LATCHED: 49a exchange search on Wright's 10-state 15-bit automaton (record 1.571635112267)
-Best so far, exact layer check and exact 12-digit certificate (own cert49.py: integer sub-eigenvector, start-up cover, Sturm): C_49 > 1.571638913157 (gain 3.80e-6 over 1.571635112267). Three counters agree (cnt49, cnt49b, and a counter written separately without access to ours); 7 negative controls rejected.
-Engines (see METHODS.md): on the same instances the integer program finds 4 to 14 times more than the p-bit sampler; the p-bit sampler alone reaches 1.5716356923 (gain 5.8e-7). Reported as measured.
-Running: more rounds (relation cycled keep / closure / largest valid; gains now about 1e-7 per round), then the ship bundle and Lean (needs a build approval).
+LATCHED: 49a exchange search on Wright's 10-state 15-bit automaton
+READY: ship/49a-v3 (C_49 > 1.571642688886, gain 7.58e-6 over 1.571635112267 [NW2026-49a]; above open PR teorth/optimizationproblems#1093 at 1.571635184070193).
+Checks: three counters agree on all 132,651 edge triples (one written separately); layer condition 0 violations with a relation equal to its forward closure; integer sub-eigenvector certificate and Sturm count; 7 negative controls rejected. Lean not built (follow-up; needs a build approval here).
+Search stopped: round 5 found no gain with any method. Engine: the integer program found the certified words; the p-bit sampler found smaller valid gains (METHODS.md). New states (11th, 12th) were not tried.
