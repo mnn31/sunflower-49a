@@ -8,7 +8,7 @@ This raises the 49a lower bound from 1.571635112267* [NW2026-49a] to **1.5716426
 - 530 words are new.
 - The certified value is the 12-digit floor of rho(M)^(1/15) = 1.5716426888865005...
 
-**Verification** (pinned: https://github.com/mnn31/sunflower-49a/tree/3b536e33c7933ae34bd59a2c103724971459218c/ship/49a-v3). All code was written for this result. Replay with `sh verifiers/verify49.sh certificate/automaton.txt certificate/certificate.json` (about 20 s).
+**Verification** (pinned: https://github.com/mnn31/sunflower-49a/tree/b8d112cd91dca193f524eca465e4bf73381f8154/ship/49a-v3). All code was written for this result. Replay with `sh verifiers/verify49.sh certificate/automaton.txt certificate/certificate.json` (about 20 s).
 - Three counters agree on all 132,651 ordered edge triples. One of them was written separately, without access to the other two.
 - The layer condition has 0 violations. The relation equals its own forward closure and has the start triples and no 011 triple.
 - The integer certificate checks: sub-eigenvector, start-up cover and rate inequality all hold. A Sturm count of the exact characteristic polynomial confirms the 12-digit floor.

@@ -1,6 +1,6 @@
 # Table edits for teorth/optimizationproblems (Markdown only)
 
-Certificate, verifiers and logs, pinned: https://github.com/mnn31/sunflower-49a/tree/3b536e33c7933ae34bd59a2c103724971459218c/ship/49a-v3
+Certificate, verifiers and logs, pinned: https://github.com/mnn31/sunflower-49a/tree/b8d112cd91dca193f524eca465e4bf73381f8154/ship/49a-v3
 
 ## 1. constants/49a.md, lower-bound table (append one row at the end; change no other row)
 
@@ -8,7 +8,7 @@ Certificate, verifiers and logs, pinned: https://github.com/mnn31/sunflower-49a/
 
 ## 2. constants/49a.md, references (add)
 
-    - \[GuptaC492026b\] M. Gupta, *An exchange search on the 10-state 15-bit walk for 49a*, 18 Dec 2026, https://github.com/mnn31/sunflower-49a/blob/3b536e33c7933ae34bd59a2c103724971459218c/ship/49a-v3/PROOF.md (certificate: https://github.com/mnn31/sunflower-49a/tree/3b536e33c7933ae34bd59a2c103724971459218c/ship/49a-v3/certificate). Builds on \[DuC492026b\], \[NW2026-49a\] and \[KirC492026b\].
+    - \[GuptaC492026b\] M. Gupta, *An exchange search on the 10-state 15-bit walk for 49a*, 18 Dec 2026, https://github.com/mnn31/sunflower-49a/blob/b8d112cd91dca193f524eca465e4bf73381f8154/ship/49a-v3/PROOF.md (certificate: https://github.com/mnn31/sunflower-49a/tree/b8d112cd91dca193f524eca465e4bf73381f8154/ship/49a-v3/certificate). Builds on \[DuC492026b\], \[NW2026-49a\] and \[KirC492026b\].
 
 ## 3. README.md, row 49, column "Best lower bound"
 
