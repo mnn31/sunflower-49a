@@ -11,5 +11,5 @@ Search stopped: round 5 found no gain with any method. Engine: the integer progr
 - Fresh route: new state 10 with exits chosen from scratch, allowed to co-occur only with a set S of old states (S empty, single states, all 45 pairs). Exit words exist for many S, but entry words from old states: 0 in every case (2 from state 3 when S = {0,1}).
 - Split route: move the words entering state j from one source state to a new state 10 that copies j's exits. 46 splits, all valid, same rate (a lift). Now screening each with an exchange round (closure and largest relation), checked exactly.
 
-07:12Z
-- Split route screen: 71 of 92 rounds done (46 splits x closure/largest relation; IP 100 s each, result applied and checked exactly). Words admissible with no removal: 0 in every finished round. Best exact rate so far: 1.571642796261262 (sp_7_0 cl), gain about 2e-12. Nothing near the 1e-5 bar.
+07:12Z (corrected 07:16Z)
+- Split route screen: 71 of 92 rounds done (46 splits x closure/largest relation; IP 100 s each, result applied and checked exactly). Splits of state 7 admit 42 to 106 new words with no removal; most other splits admit 0 or 1. Best exact rate: 1.571642796261262 (split state 7, entries from state 0 moved to the new state, closure relation), gain 1.07e-7 in one round. Below the 1e-5 bar; iterating rounds on state-7 splits next.
