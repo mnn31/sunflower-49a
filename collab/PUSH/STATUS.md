@@ -2,7 +2,7 @@ LEAN READY (ship/49a-v3-lean, commit 4ff8604: all modules compile, axioms propex
 LATCHED: 49a exchange search on Wright's 10-state 15-bit automaton
 READY: ship/49a-v3 (shipped as teorth/optimizationproblems#1127; C_49 > 1.571642688886, gain 7.58e-6 over 1.571635112267 [NW2026-49a]; above open PR teorth/optimizationproblems#1093 at 1.571635184070193).
 Checks: three counters agree on all 132,651 edge triples (one written separately); layer condition 0 violations with a relation equal to its forward closure; integer sub-eigenvector certificate and Sturm count; 7 negative controls rejected. Lean: READY in ship/49a-v3-lean (all modules compile, axioms propext, Classical.choice, Quot.sound only; BUILD_LOG.txt).
-Search stopped: round 5 found no gain with any method. Engine: the integer program found the certified words; the p-bit sampler found smaller valid gains (METHODS.md). New states (11th, 12th): stopped 07:35Z, bar 1e-5 not reached; best 12 states C_49 > 1.571642801368, gain 1.12e-7, not shipped (collab/push49/newstate/README.md).
+Search stopped: round 5 found no gain with any method. Engine: the integer program found the certified words; the p-bit sampler found smaller valid gains (METHODS.md). New states (11th, 12th): stopped 07:31Z, bar 1e-5 not reached; best 12 states C_49 > 1.571642801368, gain 1.12e-7, not shipped (collab/push49/newstate/README.md).
 
 ## New-state search log (11th state), bar 1e-5
 
@@ -14,6 +14,6 @@ Search stopped: round 5 found no gain with any method. Engine: the integer progr
 07:12Z (corrected 07:16Z)
 - Split route screen: 71 of 92 rounds done (46 splits x closure/largest relation; IP 100 s each, result applied and checked exactly). Splits of state 7 admit 42 to 106 new words with no removal; most other splits admit 0 or 1. Best exact rate: 1.571642796261262 (split state 7, entries from state 0 moved to the new state, closure relation), gain 1.07e-7 in one round. Below the 1e-5 bar; iterating rounds on state-7 splits next.
 
-07:35Z (stopped)
+07:31Z (stopped)
 - Split route rounds: one more exchange round on the two best splits. 11 states: 1.571642798216; 12 states (state 7 split three ways): 1.571642801369, certified (cert49) as C_49 > 1.571642801368, gain 1.12e-7. The second round added only 2e-9 to 3e-9, so 1e-5 is out of reach on this route. p-bit sampler: 1.3e-9 first order on the 12-state round, 0 on the 11-state; the IP found the moves.
 - Verdict: no new-state route reaches the 1e-5 bar. Nothing to ship. Details: collab/push49/newstate/README.md.
