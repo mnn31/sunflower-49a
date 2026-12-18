@@ -1,7 +1,9 @@
 /* p-bit Gibbs sampler for the exchange problem (higher-order Ising / hypergraph independent set).
    usage: pbit49 VARS HYP SENS MODE SEED SWEEPS [OUT]
      VARS: "id i a x cand" (hyp49), HYP: hyperedges (2 or 3 ids), SENS: "i a value" (rel49 --sens)
-     MODE: pt (parallel tempering, 24 replicas) or pa (population annealing, 256 replicas)
+     MODE: pt (parallel tempering, 32 replicas, beta from 0.3 / median candidate value) or pa (population annealing, 256 replicas,
+           started from the current state at beta = 1 / median candidate value)
+   Each sweep: one exchange p-bit move per candidate (see exch), then single-spin p-bits.
    Spins s_v in {0,1}. Energy E(s) = - sum_v h_v s_v + J * sum_H prod_{u in H} s_u,
    h_v = value of one word on the edge of v (first-order Perron sensitivity, in units of 1e-12),
    J = 4 * max h over variables in some hyperedge. A p-bit sets s_v = 1 with probability
@@ -38,7 +40,28 @@ static inline void setv(Rep *r, int v, int val) {
     if (r->on[t] == hsz[t]) r->full++;
   }
 }
+static int *cands, ncand; static int *bl; /* candidate ids; blocker scratch */
+/* exchange p-bit: pick an off candidate v; B = for each hyperedge that blocks v, its cheapest
+   other member; propose s_v = 1 and s_B = 0 together, accepted by the p-bit rule
+   m = sgn(tanh(beta * I) - r) with I = (h_v - sum_B h) / 2. Turning words off never adds a
+   penalty, so the proposed state has no new full hyperedge through v. */
+static void exch(Rep *r, double beta) {
+  if (!ncand) return;
+  int v = cands[(int)(urand() * ncand)];
+  if (r->s[v]) return;
+  int nb = 0; double cost = 0;
+  for (int p = incs[v]; p < incs[v + 1]; p++) { int t = inc[p];
+    if (r->on[t] != hsz[t] - 1) continue;
+    int bv = -1; double bh = 1e300;
+    for (int q = 0; q < hsz[t]; q++) { int u = hm[3 * t + q]; if (u != v && r->s[u] && h[u] < bh) { bh = h[u]; bv = u; } }
+    int seen = 0; for (int k = 0; k < nb; k++) if (bl[k] == bv) seen = 1;
+    if (!seen) { bl[nb++] = bv; cost += bh; }
+  }
+  double x = beta * (h[v] - cost) / 2, th = tanh(x);
+  if (th - (2 * urand() - 1) > 0) { for (int k = 0; k < nb; k++) setv(r, bl[k], 0); setv(r, v, 1); }
+}
 static void sweep(Rep *r, double beta) {
+  for (int it = 0; it < ncand; it++) exch(r, beta);
   for (int it = 0; it < nv; it++) {
     int v = (int)(urand() * nv);
     int blocked = 0;
@@ -90,6 +113,8 @@ int main(int argc, char **argv) {
   for (int v = 0; v < nv; v++) incs[v + 1] += incs[v];
   inc = malloc(sizeof(int) * incs[nv]); int *fill = calloc((size_t)(nv > 0 ? nv : 1), sizeof(int));
   for (int t = 0; t < nh; t++) for (int q = 0; q < hsz[t]; q++) { int v = hm[3 * t + q]; inc[incs[v] + fill[v]++] = t; }
+  cands = malloc(sizeof(int) * nv); bl = malloc(sizeof(int) * (nv + 1));
+  for (int v = 0; v < nv; v++) if (vc[v] && incs[v + 1] > incs[v]) cands[ncand++] = v;
   double hmax = 0, hmin = 1e300;
   for (int v = 0; v < nv; v++) if (incs[v + 1] > incs[v]) { if (h[v] > hmax) hmax = h[v]; if (h[v] < hmin && h[v] > 0) hmin = h[v]; }
   J = 4 * hmax;
@@ -99,8 +124,12 @@ int main(int argc, char **argv) {
   for (int v = 0; v < nv; v++) bests[v] = !vc[v];
   fprintf(stderr, "%d variables, %d hyperedges, h in [%.3g, %.3g] (1e-12 units), J %.3g\n", nv, nh, hmin, hmax, J);
   if (!strcmp(argv[4], "pt")) {
-    int R = 24; Rep *rep = malloc(sizeof(Rep) * R); double *beta = malloc(sizeof(double) * R);
-    double bmin = 0.1 / hmax, bmax = 30 / hmin;
+    int R = 32; Rep *rep = malloc(sizeof(Rep) * R); double *beta = malloc(sizeof(double) * R);
+    double *hc = malloc(sizeof(double) * nv); int nc = 0;
+    for (int v = 0; v < nv; v++) if (vc[v]) hc[nc++] = h[v];
+    double med = 1; if (nc) { for (int p = 1; p < nc; p++) { double t = hc[p]; int q = p - 1; while (q >= 0 && hc[q] > t) { hc[q + 1] = hc[q]; q--; } hc[q + 1] = t; } med = hc[nc / 2]; }
+    double bmin = 0.3 / med, bmax = 30 / hmin;
+    fprintf(stderr, "parallel tempering: %d replicas, beta %.3g -> %.3g\n", R, bmin, bmax);
     for (int k = 0; k < R; k++) { beta[k] = bmin * pow(bmax / bmin, (double)k / (R - 1)); rinit(&rep[k]); }
     track(&rep[0]);
     long acc = 0, tries = 0;
@@ -117,7 +146,13 @@ int main(int argc, char **argv) {
   } else {
     int P = 256; Rep *pop = malloc(sizeof(Rep) * P), *nxt = malloc(sizeof(Rep) * P);
     for (int k = 0; k < P; k++) { rinit(&pop[k]); rinit(&nxt[k]); }
-    double bmin = 0.1 / hmax, bmax = 30 / hmin; int steps = (int)sweeps; double *wt = malloc(sizeof(double) * P);
+    /* start where candidate words are free but the valuable existing words stay frozen:
+       beta_min = 1 / median candidate value */
+    double *hc = malloc(sizeof(double) * nv); int nc = 0;
+    for (int v = 0; v < nv; v++) if (vc[v]) hc[nc++] = h[v];
+    double med = 1; if (nc) { for (int p = 1; p < nc; p++) { double t = hc[p]; int q = p - 1; while (q >= 0 && hc[q] > t) { hc[q + 1] = hc[q]; q--; } hc[q + 1] = t; } med = hc[nc / 2]; }
+    double bmin = 1 / med, bmax = 30 / hmin; int steps = (int)sweeps; double *wt = malloc(sizeof(double) * P);
+    fprintf(stderr, "population annealing: beta %.3g -> %.3g\n", bmin, bmax);
     double bprev = bmin;
     for (int st = 0; st < steps; st++) {
       double b = bmin * pow(bmax / bmin, (double)st / (steps - 1));
