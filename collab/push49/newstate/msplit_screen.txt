@@ -1,0 +1,3 @@
+m_s7_5way cl cands=19197  ok rate 1.571642688886500
+m_s7_0_3 cl cands=11481 first-order gain 106175 ok rate 1.571642798192629
+m_s7_03_89 cl cands=13455 first-order gain 44678 ok rate 1.571642749097476

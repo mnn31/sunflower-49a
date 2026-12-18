@@ -1,0 +1,5 @@
+states 12, edges 57, words 3613, |R| 1038, symmetric True, all diagonals True
+layer violations of R: 0 []
+forward closure: 1020 triples, subset of R True, equal to R False
+largest valid relation: 1281 triples, contains starts True, contains R True
+rho 881.673352636712 rate 1.571642801368943
