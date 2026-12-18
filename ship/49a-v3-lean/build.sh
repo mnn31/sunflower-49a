@@ -15,4 +15,6 @@ do
   lean -j 4 -o "$T/$m.olean" -i "$T/$m.ilean" "$m.lean" > "$T/log" 2>&1 || { cat "$T/log"; echo "FAILED: $m"; exit 1; }
   echo "built $m ($(( $(date +%s) - start )) s)"; cat "$T/log"
 done
+printf "import Solution\n#print axioms C49aSunflower.c49a_sunflower_lower_bound\n#check @C49aSunflower.c49a_sunflower_lower_bound\n#print C49aSunflower.recordBound\n" > "$T/PrintAxioms.lean"
+lean "$T/PrintAxioms.lean"
 echo "PASS: all modules compile; AxiomAudit's #guard_msgs fixes the axioms of c49a_sunflower_lower_bound to [propext, Classical.choice, Quot.sound]"

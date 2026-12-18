@@ -1,0 +1,28 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+built C49a/Defs (1 s)
+built C49a/Gluing (2 s)
+built C49a/Trie15 (2 s)
+built C49a/Data (10 s)
+built C49a/Automaton (2 s)
+built C49a/CheckBase (1 s)
+built C49a/Check0 (22 s)
+built C49a/Check1 (19 s)
+built C49a/Check2 (25 s)
+built C49a/Check3 (24 s)
+built C49a/Check4 (26 s)
+built C49a/Check5 (21 s)
+built C49a/Proof (6 s)
+built Challenge (1 s)
+Challenge.lean:48:8: warning: declaration uses `sorry`
+built Solution (2 s)
+built AxiomAudit (1 s)
+'C49aSunflower.c49a_sunflower_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+C49aSunflower.c49a_sunflower_lower_bound : C49aSunflower.recordBound < C49aSunflower.sunflowerCapacity ∧
+  ∀ᶠ (n : ℕ) in Filter.atTop, C49aSunflower.recordBound ^ n < ↑(C49aSunflower.maxSunflowerFree n)
+def C49aSunflower.recordBound : ℝ :=
+1571642688886 / 10 ^ 12
+PASS: all modules compile; AxiomAudit's #guard_msgs fixes the axioms of c49a_sunflower_lower_bound to [propext, Classical.choice, Quot.sound]
+
+real	2m55.842s
+user	2m45.011s
+sys	0m10.712s

@@ -1,4 +1,4 @@
-NOT READY (Lean build pending approval in this environment)
+READY
 
 # 49a v3 Lean proof: C_49 > 1.571642688886
 
@@ -11,6 +11,17 @@ No other file is changed. The finite checks (`C49a/CheckBase.lean`, `Check0` to 
 generic over the data and run by kernel reduction (`decide +kernel`); the proof does not read
 external counts. Licence: CC BY-NC-SA 4.0 (ShareAlike), see `LICENSE`, `NOTICE.md`,
 `THIRD_PARTY_NOTICES-upstream.md`.
+
+**Build result** (`BUILD_LOG.txt`, 18 Dec 2026): all 16 modules compile with Lean 4.36.0 and Mathlib
+rev fc4f59e5 (about 3 minutes); the only warning is the `sorry` in `Challenge.lean`, the statement
+file that `Solution.lean` proves. Output:
+
+    'C49aSunflower.c49a_sunflower_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+    C49aSunflower.c49a_sunflower_lower_bound : C49aSunflower.recordBound < C49aSunflower.sunflowerCapacity ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop, C49aSunflower.recordBound ^ n < ↑(C49aSunflower.maxSunflowerFree n)
+    def C49aSunflower.recordBound : ℝ := 1571642688886 / 10 ^ 12
+
+`AxiomAudit.lean` also fixes these axioms with `#guard_msgs`.
 
 Build: `sh build.sh` with LEAN_PATH set to a Mathlib build of rev fc4f59e5 for Lean 4.36.0, or
 `cd lean && lake build && lake env lean AxiomAudit.lean`.
